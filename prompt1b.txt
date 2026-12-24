@@ -1,0 +1,13 @@
+Goal: Modify todo.py so the menu renumbers dynamically based on whether tasks exist.
+- When the task list is EMPTY: show only "1. Add task" and "2. Quit".
+- When the task list has AT LEAST ONE task: show "1. Add task", "2. List tasks", "3. Quit".
+Context: Existing todo.py from Feature 1. Keep main(), if __name__ == "__main__":, and all existing add/list behavior.
+Constraints:
+- Use only built-ins (no pip packages, no API keys)
+- Keep under 60 lines
+- Bad menu choices must print a helpful message and show the menu again without crashing
+- Make sure choosing 2 when no tasks exist quits the program; when tasks exist, 2 lists them
+Examples:
+- Start with no tasks -> menu shows: 1. Add task / 2. Quit
+- Choose 1, add "Buy milk" -> menu now shows: 1. Add task / 2. List tasks / 3. Quit
+- With tasks, choose 2 -> lists tasks; choose 3 -> quits

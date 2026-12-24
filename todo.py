@@ -1,7 +1,10 @@
-def show_menu():
+def show_menu(has_tasks):
     print("\n1. Add task")
-    print("2. List tasks")
-    print("3. Quit")
+    if has_tasks:
+        print("2. List tasks")
+        print("3. Quit")
+    else:
+        print("2. Quit")
 
 def add_task(tasks):
     task = input("Enter the task: ").strip()
@@ -12,26 +15,29 @@ def add_task(tasks):
         print("Task cannot be empty.")
 
 def list_tasks(tasks):
-    if not tasks:
-        print("No tasks yet.")
-        return
     for i, task in enumerate(tasks, start=1):
         print(f"{i}. {task}")
 
 def main():
     tasks = []
     while True:
-        show_menu()
+        has_tasks = len(tasks) > 0
+        show_menu(has_tasks)
         choice = input("Choose an option: ").strip()
         if choice == "1":
             add_task(tasks)
         elif choice == "2":
-            list_tasks(tasks)
-        elif choice == "3":
+            if has_tasks:
+                list_tasks(tasks)
+            else:
+                print("Goodbye!")
+                break
+        elif choice == "3" and has_tasks:
             print("Goodbye!")
             break
         else:
-            print("Invalid choice. Please enter 1, 2, or 3.")
+            print("Invalid choice. Please try again.")
 
 if __name__ == "__main__":
     main()
+    
