@@ -1,0 +1,14 @@
+Goal: Add an "Edit a task" feature to todo.py.
+- When tasks exist, menu is: 1. Add task / 2. List tasks / 3. Edit a task / 4. Quit
+- When no tasks exist, menu stays: 1. Add task / 2. Quit
+- Choosing 3 shows the numbered task list, asks for a task number, asks for new text, replaces that task, and prints a confirmation.
+Context: Existing todo.py from Feature 1d (dynamic menu, continuous add mode with prompt-text change, add_tasks, list_tasks, main, in-memory list only). Keep all existing behavior for 1, 2, and Quit.
+Constraints:
+- Built-ins only (no pip packages, no API keys)
+- Under 100 lines
+- Bad input must not crash: non-number task number, number out of range, empty new text
+- Keep code clean: a helper function for editing is welcome
+Examples:
+- Tasks: "Buy milk", "Call mom". Choose 3 -> sees list -> enters 1 -> enters "Buy oat milk" -> "Task updated."
+- Then choose 2 -> shows "1. Buy oat milk", "2. Call mom"
+- Choose 3 -> enters 99 or "abc" -> friendly error message, no crash, returns to menu

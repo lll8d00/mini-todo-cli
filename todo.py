@@ -2,7 +2,8 @@ def show_menu(has_tasks):
     print("\n1. Add task")
     if has_tasks:
         print("2. List tasks")
-        print("3. Quit")
+        print("3. Edit a task")
+        print("4. Quit")
     else:
         print("2. Quit")
 
@@ -20,6 +21,23 @@ def list_tasks(tasks):
     for i, task in enumerate(tasks, start=1):
         print(f"{i}. {task}")
 
+def edit_task(tasks):
+    list_tasks(tasks)
+    raw = input("Enter the task number to edit: ").strip()
+    if not raw.isdigit():
+        print("Please enter a valid task number.")
+        return
+    number = int(raw)
+    if number < 1 or number > len(tasks):
+        print("That task number does not exist.")
+        return
+    new_text = input("Enter the new text: ").strip()
+    if not new_text:
+        print("Task text cannot be empty.")
+        return
+    tasks[number - 1] = new_text
+    print("Task updated.")
+
 def main():
     tasks = []
     while True:
@@ -35,6 +53,8 @@ def main():
                 print("Goodbye!")
                 break
         elif choice == "3" and has_tasks:
+            edit_task(tasks)
+        elif choice == "4" and has_tasks:
             print("Goodbye!")
             break
         else:
