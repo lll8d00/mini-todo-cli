@@ -1,0 +1,12 @@
+Goal: Build feature 1 of a command-line To-Do app in Python: show a menu with 1) Add task, 2) List tasks, 3) Quit. Choosing 1 asks for a task and stores it in a list. Choosing 2 prints all tasks numbered (1. task). Choosing 3 exits the program.
+Context: New file todo.py in this folder. Python 3.15. We will add file saving later, so keep tasks only in a Python list for now.
+Constraints:
+- Use only built-ins (no pip packages, no API keys)
+- Keep it under 60 lines
+- Bad menu choices (like typing "x" or "9") must print a helpful message and show the menu again — do not crash
+- Use a main() function and if __name__ == "__main__": entry point
+Examples:
+- Run -> 1. Add task 2. List tasks 3. Quit
+- Choose 1, type "Buy milk" -> task added
+- Choose 2 -> prints "1. Buy milk"
+- Choose 3 -> program ends
