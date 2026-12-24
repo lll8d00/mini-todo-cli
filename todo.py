@@ -7,12 +7,14 @@ def show_menu(has_tasks):
         print("2. Quit")
 
 def add_tasks(tasks):
+    prompt_text = "Enter the task (empty Enter to finish): "
     while True:
-        task = input("Enter the task (empty Enter to finish): ").strip()
+        task = input(prompt_text).strip()
         if not task:
             break
         tasks.append(task)
         print("Task added.")
+        prompt_text = "Add another task (empty Enter to finish): "
 
 def list_tasks(tasks):
     for i, task in enumerate(tasks, start=1):

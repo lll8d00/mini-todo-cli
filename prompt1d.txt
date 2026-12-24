@@ -1,0 +1,8 @@
+Goal: Modify the add-mode prompt text in todo.py so the first task asks "Enter the task (empty Enter to finish): " and every task after that asks "Add another task (empty Enter to finish): ".
+Context: Existing todo.py from Feature 1c. Keep everything else exactly the same (dynamic menu, continuous add loop, list, quit).
+Constraints:
+- Built-ins only, no pip packages, no API keys
+- Under 100 lines
+- Do not change any behavior — only the prompt text shown after the first task
+Examples:
+- Choose 1 -> "Enter the task (empty Enter to finish): " -> type "Buy milk" -> "Task added." -> "Add another task (empty Enter to finish): " -> type "Call mom" -> "Task added." -> empty Enter -> back to menu
