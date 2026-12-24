@@ -6,13 +6,13 @@ def show_menu(has_tasks):
     else:
         print("2. Quit")
 
-def add_task(tasks):
-    task = input("Enter the task: ").strip()
-    if task:
+def add_tasks(tasks):
+    while True:
+        task = input("Enter the task (empty Enter to finish): ").strip()
+        if not task:
+            break
         tasks.append(task)
         print("Task added.")
-    else:
-        print("Task cannot be empty.")
 
 def list_tasks(tasks):
     for i, task in enumerate(tasks, start=1):
@@ -25,7 +25,7 @@ def main():
         show_menu(has_tasks)
         choice = input("Choose an option: ").strip()
         if choice == "1":
-            add_task(tasks)
+            add_tasks(tasks)
         elif choice == "2":
             if has_tasks:
                 list_tasks(tasks)
@@ -40,4 +40,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    

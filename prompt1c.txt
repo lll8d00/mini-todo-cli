@@ -1,0 +1,10 @@
+Goal: Modify todo.py so choosing "1. Add task" enters a continuous add loop: after each task is added, keep asking for another task until the user presses Enter on an empty line, then return to the main menu.
+Context: Existing todo.py from Feature 1b. Keep the dynamic menu (1/2 Quit when no tasks; 1/2 List/3 Quit when tasks exist), add_task(), list_tasks(), main(), and if __name__ == "__main__".
+Constraints:
+- Built-ins only, no pip packages, no API keys
+- Under 100 lines
+- Empty Enter ends add mode gracefully (not an error)
+- Menu choices still never crash on bad input
+Examples:
+- Choose 1 -> "Enter the task:" -> type "Buy milk" -> "Task added." -> "Enter the task:" -> type "Call mom" -> "Task added." -> empty Enter -> back to main menu
+- After returning, the menu now shows List tasks (since tasks exist)
