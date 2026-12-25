@@ -1,0 +1,10 @@
+Goal: Modify edit_task() in todo.py so that instead of asking for new text in the terminal, a small popup text box opens pre-filled with the current task text, letting the user modify a letter or two and click OK. If they Cancel/close it, the task stays unchanged.
+Context: Existing todo.py from Feature 1e. tkinter is available (standard library). Keep everything else unchanged; only edit_task() and imports should change.
+Constraints:
+- Built-ins only (tkinter is built-in; no pip packages, no API keys)
+- Under 100 lines
+- Cancel/close must not crash and must not change the task
+- Empty or whitespace-only result must not corrupt the task
+Examples:
+- Choose 3 -> type 1 -> popup shows "calling mumm" -> edit one letter -> OK -> "Task updated."
+- Choose 3 -> type 1 -> popup -> Cancel -> "Edit cancelled." -> task unchanged

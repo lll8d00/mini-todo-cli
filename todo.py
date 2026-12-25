@@ -1,3 +1,4 @@
+from tkinter import simpledialog
 def show_menu(has_tasks):
     print("\n1. Add task")
     if has_tasks:
@@ -31,7 +32,15 @@ def edit_task(tasks):
     if number < 1 or number > len(tasks):
         print("That task number does not exist.")
         return
-    new_text = input("Enter the new text: ").strip()
+    new_text = simpledialog.askstring(
+        "Edit task",
+        "Edit the task text:",
+        initialvalue=tasks[number - 1],
+    )
+    if new_text is None:
+        print("Edit cancelled.")
+        return
+    new_text = new_text.strip()
     if not new_text:
         print("Task text cannot be empty.")
         return
