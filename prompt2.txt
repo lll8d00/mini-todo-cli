@@ -1,0 +1,18 @@
+Goal: Add saving and loading to todo.py so tasks persist between runs.
+- On startup, load tasks from tasks.txt if it exists; if it doesn't exist, start with an empty list.
+- Whenever tasks change (add, edit, delete/done if present), save the current list to tasks.txt.
+- Do NOT list tasks.txt with a 1., 2. numbering — store one task per line as plain text.
+
+Context: Existing todo.py from Feature 1f (dynamic menu 1/2 Quit when empty, 1/2/3 Edit/4 Quit when tasks exist, continuous add, edit popup with tkinter). Keep all existing behavior.
+
+Constraints:
+- Built-ins only (no pip packages, no API keys)
+- Under 120 lines
+- tasks.txt lives in the same folder as todo.py
+- Loading must handle a missing file or empty file without crashing
+- Keep clean helper functions: load_tasks() and save_tasks(tasks)
+
+Examples:
+- First run (no tasks.txt): starts empty -> menu shows 1. Add task / 2. Quit
+- Add "Buy milk", quit, run again -> choosing 2 lists "1. Buy milk"
+- Edit a task, quit, run again -> the edited text is shown

@@ -47,14 +47,32 @@ def edit_task(tasks):
     tasks[number - 1] = new_text
     print("Task updated.")
 
+def load_tasks():
+    try:
+        with open("tasks.txt", "r", encoding="utf-8") as f:
+            tasks = []
+            for line in f:
+                task = line.strip()
+                if task:
+                    tasks.append(task)
+            return tasks
+    except FileNotFoundError:
+        return []
+
+def save_tasks(tasks):
+    with open("tasks.txt", "w", encoding="utf-8") as f:
+        for task in tasks:
+            f.write(task + "\n")
+
 def main():
-    tasks = []
+    tasks = load_tasks()
     while True:
         has_tasks = len(tasks) > 0
         show_menu(has_tasks)
         choice = input("Choose an option: ").strip()
         if choice == "1":
             add_tasks(tasks)
+            save_tasks(tasks)
         elif choice == "2":
             if has_tasks:
                 list_tasks(tasks)
@@ -63,6 +81,7 @@ def main():
                 break
         elif choice == "3" and has_tasks:
             edit_task(tasks)
+            save_tasks(tasks)
         elif choice == "4" and has_tasks:
             print("Goodbye!")
             break
