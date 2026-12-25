@@ -1,0 +1,19 @@
+Goal: Add "Mark task done" and "Delete task" to todo.py, and display done tasks with strikethrough using rich.
+- Menu when tasks exist: 1. Add task / 2. List tasks / 3. Edit a task / 4. Mark task done / 5. Delete a task / 6. Quit
+- Menu when no tasks exist: still 1. Add task / 2. Quit
+- Done tasks stored in tasks.txt with a "[DONE] " prefix (plain text), e.g. "[DONE] call mum"
+- list_tasks() shows done tasks with strikethrough using rich ("[strike dim]...[/strike dim]") and normal tasks plain
+- Mark done: asks for a task number, adds "[DONE] " prefix (skip if already done)
+- Delete: asks for a task number and removes it from the list
+- Save to tasks.txt after mark done and delete
+Context: Existing todo.py from Feature 2. Keep add_tasks, edit_task (with tkinter popup), load_tasks, save_tasks, show_menu, main, if __name__ == "__main__". rich is installed in this .venv.
+Constraints:
+- Built-ins + rich only (no other pip packages, no API keys)
+- Under 150 lines
+- Use rich.markup.escape() on user task text so brackets in task text don't crash rich
+- Bad input (non-number, out of range, already done) must not crash
+Examples:
+- Task "call mum" -> choose 4 -> 2 -> "Task marked as done." -> list shows "2." with a line through the text
+- Choose 4 -> 2 again -> "That task is already done."
+- Choose 5 -> 1 -> task removed -> list shows 1 fewer task
+- Restart app -> done tasks still show strikethrough (loaded from file)

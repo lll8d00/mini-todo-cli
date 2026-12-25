@@ -1,10 +1,15 @@
 from tkinter import simpledialog
+from rich import print
+from rich.markup import escape
+
 def show_menu(has_tasks):
     print("\n1. Add task")
     if has_tasks:
         print("2. List tasks")
         print("3. Edit a task")
-        print("4. Quit")
+        print("4. Mark task done")
+        print("5. Delete a task")
+        print("6. Quit")
     else:
         print("2. Quit")
 
@@ -20,7 +25,11 @@ def add_tasks(tasks):
 
 def list_tasks(tasks):
     for i, task in enumerate(tasks, start=1):
-        print(f"{i}. {task}")
+        if task.startswith("[DONE] "):
+            text = task[len("[DONE] "):]
+            print(f"{i}. [strike dim]{escape(text)}[/strike dim]")
+        else:
+            print(f"{i}. {escape(task)}")
 
 def edit_task(tasks):
     list_tasks(tasks)
@@ -46,6 +55,35 @@ def edit_task(tasks):
         return
     tasks[number - 1] = new_text
     print("Task updated.")
+
+def mark_done(tasks):
+    list_tasks(tasks)
+    raw = input("Enter the task number to mark done: ").strip()
+    if not raw.isdigit():
+        print("Please enter a valid task number.")
+        return
+    number = int(raw)
+    if number < 1 or number > len(tasks):
+        print("That task number does not exist.")
+        return
+    if tasks[number - 1].startswith("[DONE] "):
+        print("That task is already done.")
+        return
+    tasks[number - 1] = "[DONE] " + tasks[number - 1]
+    print("Task marked as done.")
+
+def delete_task(tasks):
+    list_tasks(tasks)
+    raw = input("Enter the task number to delete: ").strip()
+    if not raw.isdigit():
+        print("Please enter a valid task number.")
+        return
+    number = int(raw)
+    if number < 1 or number > len(tasks):
+        print("That task number does not exist.")
+        return
+    removed = tasks.pop(number - 1)
+    print("Deleted:", escape(removed))
 
 def load_tasks():
     try:
@@ -83,6 +121,12 @@ def main():
             edit_task(tasks)
             save_tasks(tasks)
         elif choice == "4" and has_tasks:
+            mark_done(tasks)
+            save_tasks(tasks)
+        elif choice == "5" and has_tasks:
+            delete_task(tasks)
+            save_tasks(tasks)
+        elif choice == "6" and has_tasks:
             print("Goodbye!")
             break
         else:
