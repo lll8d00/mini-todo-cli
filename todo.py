@@ -82,8 +82,8 @@ def delete_task(tasks):
     if number < 1 or number > len(tasks):
         print("That task number does not exist.")
         return
-    removed = tasks.pop(number - 1)
-    print("Deleted:", escape(removed))
+        tasks.pop(number - 1)
+    print("Task deleted successfully.")
 
 def load_tasks():
     try:
