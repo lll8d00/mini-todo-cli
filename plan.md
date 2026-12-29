@@ -14,3 +14,8 @@ Constraints:
 - No API keys or secrets
 - Keep each feature under 60 lines
 - Handle bad menu choices without crashing
+
+## Future ideas (not in this version)
+- Reminders with real clock (datetime + tkinter messagebox)
+- Windows system notifications (package like plyer/winotify)
+- Phone notification via Telegram bot or ntfy (needs API token — store safely)
