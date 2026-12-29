@@ -1,6 +1,6 @@
 # To-Do CLI
 
-A command-line To-Do app built in Python on Day 10 of my personal 15-day challenge — built together with an AI coding partner (vibe coding), feature by feature, with Git commits between each step.
+A command-line To-Do app in Python, built on Day 10 of a personal 15-day challenge — built together with an AI coding partner (vibe coding), feature by feature, with Git commits between each step.
 
 ## Features
 - Dynamic menu: shows extra options only when tasks exist
@@ -18,5 +18,20 @@ A command-line To-Do app built in Python on Day 10 of my personal 15-day challen
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
 
-Happy Coding!
+## Run
+
+```powershell
+python todo.py
+```
+
+## Storage
+Tasks are stored in `tasks.txt`, one per line. Done tasks are prefixed with `[DONE] `.
+The data file and `.venv/` are excluded from Git via `.gitignore`.
+
+## Notes
+- `prompt*.txt` — the AI prompts used to build each feature (vibe-coding log)
+- `plan.md` — original project plan and future ideas
+
+happy coding
